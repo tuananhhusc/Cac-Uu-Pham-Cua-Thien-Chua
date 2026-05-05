@@ -1,26 +1,353 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================
+   DESIGN SYSTEM: Catholic Academic Theme
+   ============================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* --- Color Palette --- */
+  --color-parchment: #FDFAF0;
+  --color-parchment-deep: #F5EDDA;
+  --color-parchment-warm: #F9F4C8;
+  --color-dark: #1A1614;
+  --color-dark-warm: #2D2926;
+  --color-dark-overlay: rgba(26, 22, 20, 0.92);
+
+  --color-text-body: #2D2926;
+  --color-text-muted: #6B5E54;
+  --color-text-heading: #1A1614;
+  --color-text-light: #F5EDDA;
+
+  --color-purple: #5B2A6E;
+  --color-purple-deep: #330072;
+  --color-purple-light: #8B5CA0;
+  --color-purple-faint: rgba(91, 42, 110, 0.08);
+
+  --color-jesuit-red: #731815;
+  --color-jesuit-red-deep: #3B0B0A;
+
+  --color-gold: #D4AF37;
+  --color-gold-light: #E8D48B;
+  --color-gold-dark: #B8941E;
+  --color-gold-faint: rgba(212, 175, 55, 0.15);
+
+  --color-border-light: #E8E0D4;
+  --color-border-gold: rgba(212, 175, 55, 0.3);
+
+  /* --- Typography --- */
+  --font-serif: var(--font-lora), Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-montserrat), "Segoe UI", system-ui, sans-serif;
+
+  /* --- Spacing --- */
+  --spacing-section: 5rem;
+  --spacing-paragraph: 1.75rem;
+
+  /* --- Animations --- */
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-shimmer: shimmer 3s ease-in-out infinite;
+  --animate-progress: progress-grow 0.3s ease-out;
+  --animate-slide-down: slide-down 0.3s ease-out;
+  --animate-slide-up: slide-up 0.3s ease-out;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* --- Keyframes --- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes progress-grow {
+  from { transform: scaleX(0); }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--color-parchment);
+  color: var(--color-text-body);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Selection Color --- */
+::selection {
+  background-color: rgba(91, 42, 110, 0.2);
+  color: var(--color-purple-deep);
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-parchment-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-dark);
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+
+/* Drop cap for opening paragraphs */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-heading);
+  font-size: 3.5em;
+  line-height: 0.8;
+  padding-right: 0.1em;
+  padding-top: 0.05em;
+  color: var(--color-purple);
+  font-weight: 700;
+}
+
+/* --- Article body text --- */
+.article-body {
+  font-size: 1.125rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+
+.article-body p {
+  margin-bottom: 1.75rem;
+}
+
+.article-body h2 {
+  font-family: var(--font-heading);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--color-text-heading);
+  margin-top: 3.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+
+.article-body h3 {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-purple);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+/* ============================================
+   ORNAMENTAL ELEMENTS
+   ============================================ */
+
+/* Gold ornamental line */
+.ornament-line {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  margin: 2rem auto;
+}
+
+/* Cross divider */
+.cross-divider {
+  position: relative;
+  text-align: center;
+  margin: 3rem 0;
+}
+
+.cross-divider::before {
+  content: "✝";
+  display: inline-block;
+  font-size: 1.25rem;
+  color: var(--color-gold);
+  background: var(--color-parchment);
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.cross-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-gold), var(--color-gold), var(--color-border-gold), transparent);
+  z-index: 0;
+}
+
+/* Parchment texture overlay */
+.parchment-texture {
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(91, 42, 110, 0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(212, 175, 55, 0.02) 0%, transparent 50%);
+}
+
+/* Gold border accent for cards/quotes */
+.gold-accent-left {
+  border-left: 3px solid var(--color-gold);
+  padding-left: 1.5rem;
+}
+
+/* ============================================
+   COMPONENT UTILITIES
+   ============================================ */
+
+/* TOC active link */
+.toc-link {
+  transition: all 0.25s ease;
+  border-left: 2px solid transparent;
+  padding-left: 0.75rem;
+}
+
+.toc-link:hover {
+  color: var(--color-purple);
+  border-left-color: var(--color-gold-light);
+}
+
+.toc-link-active {
+  color: var(--color-purple) !important;
+  border-left-color: var(--color-gold) !important;
+  font-weight: 600;
+  background-color: var(--color-purple-faint);
+}
+
+/* Glass effect for floating elements */
+.glass {
+  background: rgba(253, 250, 240, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Hover gold glow */
+.gold-glow:hover {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+/* Fade-in on scroll observer class */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Radiant Sunburst for Jesuit Theme */
+.bg-sunburst {
+  background-image: 
+    radial-gradient(circle at center, rgba(212, 175, 55, 0.15) 0%, transparent 60%),
+    repeating-conic-gradient(from 0deg at center, transparent 0deg 10deg, rgba(212, 175, 55, 0.03) 10deg 20deg);
+}
+
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+  .print-hide,
+  header,
+  aside,
+  footer,
+  button {
+    display: none !important;
+  }
+
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+
+  .article-body {
+    max-width: 100% !important;
+    font-size: 12pt !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    color: black !important;
+  }
+
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  a {
+    text-decoration: underline;
+    color: black !important;
+  }
+
+  blockquote {
+    border-left-color: #ccc !important;
+    background-color: transparent !important;
+    color: #333 !important;
+  }
+
+  .parchment-texture {
+    background-image: none !important;
+  }
+}
+
